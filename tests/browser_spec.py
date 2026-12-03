@@ -128,7 +128,7 @@ def run() -> None:
             page.locator("nav.steps a[href='#analyze']").click()
             page.get_by_role("link", name="If something goes wrong").click()
             page.wait_for_function("() => !document.getElementById('about').hidden")
-            page.wait_for_function("() => document.title === 'Marin Spec | County of Marin'")
+            page.wait_for_function("() => document.title === 'Marin Spec | Marin County'")
             require("Continue" in page.locator("#about").inner_text(), "About should list what to do when something goes wrong")
             page.go_back()
             page.wait_for_function("() => !document.getElementById('start').hidden")
