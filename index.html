@@ -34,6 +34,7 @@
 
     <main id="main" class="container app-main">
       <section id="start" data-tab-section="start" aria-label="Marin Spec">
+        <marin-actions context="page"></marin-actions>
         <div class="search-layout">
           <div class="search-side">
             <button type="button" class="filter-toggle" data-filter-toggle="steps" data-filter-label="Steps" aria-controls="steps-panel" hidden></button>
@@ -199,10 +200,7 @@
         <div class="spec-prompt step-box">
           <h3>Analysis prompt</h3>
           <p>Paste this after you upload your files.</p>
-          <div class="spec-prompt__actions">
-            <button type="button" class="action-button" data-icon="copy" data-copy-prompt="prompt-01-analyze" hidden>Copy prompt</button>
-            <span class="spec-prompt__status" role="status"></span>
-          </div>
+          <marin-actions context="section" actions="copy" copy="prompt" for="#prompt-01-analyze" item="the analysis prompt"></marin-actions>
           <!-- BEGIN prompt 01-analyze -->
 <pre class="spec-prompt__text" id="prompt-01-analyze" role="region" aria-label="analyze prompt text">You are helping a County of Marin team write a build-ready specification. This is the analyze step.
 
@@ -286,10 +284,7 @@ End with a short list of what you could not find in the material. Then wait for 
         <div class="spec-prompt step-box">
           <h3>Gap prompt</h3>
           <p>Paste this in the same conversation as the analysis.</p>
-          <div class="spec-prompt__actions">
-            <button type="button" class="action-button" data-icon="copy" data-copy-prompt="prompt-02-find-gaps" hidden>Copy prompt</button>
-            <span class="spec-prompt__status" role="status"></span>
-          </div>
+          <marin-actions context="section" actions="copy" copy="prompt" for="#prompt-02-find-gaps" item="the gap prompt"></marin-actions>
           <!-- BEGIN prompt 02-find-gaps -->
 <pre class="spec-prompt__text" id="prompt-02-find-gaps" role="region" aria-label="find gaps prompt text">You are helping a County of Marin team write a build-ready specification. This is the resolve step.
 
@@ -353,10 +348,7 @@ Ask me the Blocking and Important questions one group at a time. When I answer, 
         <div class="spec-prompt step-box">
           <h3>Spec prompt</h3>
           <p>Creates SPEC.md and PROJECT-BRIEF.md.</p>
-          <div class="spec-prompt__actions">
-            <button type="button" class="action-button" data-icon="copy" data-copy-prompt="prompt-03-create-spec" hidden>Copy prompt</button>
-            <span class="spec-prompt__status" role="status"></span>
-          </div>
+          <marin-actions context="section" actions="copy" copy="prompt" for="#prompt-03-create-spec" item="the spec prompt"></marin-actions>
           <!-- BEGIN prompt 03-create-spec -->
 <pre class="spec-prompt__text" id="prompt-03-create-spec" role="region" aria-label="create spec prompt text">You are helping a County of Marin team write a build-ready specification. This is the spec step.
 
@@ -453,10 +445,7 @@ Give me both documents as separate Markdown blocks I can copy into files. If you
         <div class="spec-prompt step-box">
           <h3>Review prompt</h3>
           <p>Checks the spec for gaps and unsupported assumptions.</p>
-          <div class="spec-prompt__actions">
-            <button type="button" class="action-button" data-icon="copy" data-copy-prompt="prompt-04-review-spec" hidden>Copy prompt</button>
-            <span class="spec-prompt__status" role="status"></span>
-          </div>
+          <marin-actions context="section" actions="copy" copy="prompt" for="#prompt-04-review-spec" item="the review prompt"></marin-actions>
           <!-- BEGIN prompt 04-review-spec -->
 <pre class="spec-prompt__text" id="prompt-04-review-spec" role="region" aria-label="review spec prompt text">You are reviewing a County of Marin specification before it goes to a coding agent. This is the review step.
 
@@ -534,10 +523,7 @@ Wait for me to answer. After I resolve the issues, update SPEC.md and PROJECT-BR
         <div class="spec-prompt step-box">
           <h3>Build prompt</h3>
           <p>Works with any coding agent. Attach SPEC.md first.</p>
-          <div class="spec-prompt__actions">
-            <button type="button" class="action-button" data-icon="copy" data-copy-prompt="prompt-05-build" hidden>Copy prompt</button>
-            <span class="spec-prompt__status" role="status"></span>
-          </div>
+          <marin-actions context="section" actions="copy" copy="prompt" for="#prompt-05-build" item="the build prompt"></marin-actions>
           <!-- BEGIN prompt 05-build -->
 <pre class="spec-prompt__text" id="prompt-05-build" role="region" aria-label="build prompt text">You are a coding agent. Build the project described in the attached SPEC.md. This is the build step.
 

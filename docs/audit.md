@@ -22,7 +22,7 @@ Written before building. Records which MarinOS conventions Marin Spec follows an
 - **No tool selector.** The plan had a Claude, ChatGPT or Copilot choice. The per-tool notes were almost identical and the choice added state, so it was removed. The prompts and the method are the same for every tool.
 - **No explainer on the default view.** The "what is Marin Spec" copy and the privacy notes are in About. The first step opens with the checklist.
 - **Separate pages.** The plan asked for `/accessibility`, `/security` and `/tech`. The shell provides these.
-- **Copy button.** The shell requires Copy buttons to offer Text, HTML and Markdown. A prompt is one block of plain text, and the other formats would change what the user pastes. Copy prompt is a single-format button that uses `marinCopyText`. This is a deliberate exception to review with the standards owner.
+- **Copy button.** Copy prompt is the shell's action button (`<marin-actions context="section">`) with one format: the prompt as plain text. A prompt is one block of plain text, and HTML or Markdown would change what the user pastes.
 - **Step buttons.** Next is the solid button with a right arrow. Previous is a quiet icon button like Copy and Download. Shell 1.23.0 sizes the arrow on a solid button, so the app has no CSS of its own for it.
 - **Button color.** Solid buttons showed Pico's stock blue, not Marin Blue. Fixed in `marin-ui` 1.33.0 and shell 1.23.0, which this app now uses.
 - **Skill location.** Skills live in `marin-skills`, so the skill is `marin-skills/marin-spec/`, not `skills/` in this repo.
