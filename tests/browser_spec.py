@@ -145,12 +145,13 @@ def run() -> None:
             step_of = {"01": "analyze", "02": "resolve", "03": "spec", "04": "review", "05": "build"}
             for prompt in PROMPTS:
                 page.locator(f"nav.steps a[href='#{step_of[prompt.stem[:2]]}']").click()
-                button = page.locator(f"[data-copy-prompt='prompt-{prompt.stem}']")
+                group = page.locator(f"marin-actions[for='#prompt-{prompt.stem}']")
+                button = group.locator("[data-marin-action=copy]")
                 require(button.is_visible(), f"No Copy prompt button for {prompt.name}")
                 button.click()
-                status = button.locator("xpath=ancestor::div[contains(@class,'spec-prompt')]//*[@role='status']")
-                status.wait_for(state="visible")
-                require("Copied" in status.inner_text(), f"No copied message for {prompt.name}")
+                status = group.locator(".action-status[role=status]")
+                page.wait_for_function("el => el.textContent.startsWith('Copied ')", arg=status.element_handle())
+                require(status.inner_text().endswith(" as text."), f"No copied message for {prompt.name}")
                 copied = page.evaluate("() => navigator.clipboard.readText()")
                 require(copied.strip() == prompt.read_text().strip(), f"Clipboard differs from {prompt.name}")
             require(not problems, f"Browser errors: {problems}")
@@ -188,7 +189,7 @@ def run() -> None:
             require(nojs.locator(".spec-interview li").count() >= 20, "Interview questions missing without JavaScript")
             require(all(nojs.locator(f"#{step}").is_visible() for step in STEPS), "A step is hidden without JavaScript")
             require(nojs.locator(".steps-toc").count() == 0, "On this page needs JavaScript and should not appear without it")
-            require(nojs.locator("[data-copy-prompt]:visible, [data-next-step]:visible, [data-prev-step]:visible").count() == 0,
+            require(nojs.locator("marin-actions .action-button:visible, [data-next-step]:visible, [data-prev-step]:visible").count() == 0,
                     "Copy, Previous and Next buttons should stay hidden without JavaScript")
             plain.close()
         finally:
