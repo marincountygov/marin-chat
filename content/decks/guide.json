@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "decks",
+  "title": "Decks",
+  "description": "Accessible slide plans from your notes",
+  "category": "Writing and design",
+  "icon": {
+    "lucide": "presentation",
+    "markup": "<path d=\"M2 3h20\"/><path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\"/><path d=\"m7 21 5-5 5 5\"/>"
+  },
+  "owner": "County of Marin",
+  "status": "approved",
+  "version": "0.4",
+  "testedWith": "Microsoft 365 Copilot",
+  "testedOn": "2026-12-04",
+  "approvedBy": "Owner",
+  "approvedOn": "2026-12-07",
+  "reviewBy": "2027-06-04",
+  "dataWarning": "Do not paste personal information, case details, or confidential material into Copilot unless your department allows it.",
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "Prepare",
+      "body": "steps/prepare.md"
+    },
+    {
+      "id": "run",
+      "title": "Run",
+      "body": "steps/run.md",
+      "prompts": [
+        {
+          "file": "prompts/decks.md",
+          "title": "Decks prompt"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Check",
+      "body": "steps/check.md"
+    }
+  ]
+}

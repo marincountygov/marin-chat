@@ -208,7 +208,7 @@ def run(screenshots: Path | None, in_memory: bool = False) -> None:
                     == ["About", "Security", "Accessibility", "Tech", "Updates"], "Footer links differ")
             require(page.locator(".app-footer__local .app-footer__app-name").evaluate("el => el.tagName") == "SPAN",
                     "Footer app name should remain plain text")
-            require(page.locator(".app-icon svg circle").count() == 2, "App icon did not render")
+            require(page.locator(".app-icon svg path").count() == 2, "App icon did not render")
             home = page.locator(".app-title-row h1 > a.app-title__link[href='./']")
             require(home.count() == 1, "The app title is not the home link")
             require(page.locator(".app-title-row a[href='./']").count() == 1,

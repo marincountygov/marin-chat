@@ -23,8 +23,9 @@ command -v python3 >/dev/null 2>&1 || {
 
 bash -n "$ROOT_DIR/scripts/check.sh"
 python3 "$ROOT_DIR/scripts/sync-security-meta.py" --check
-python3 "$ROOT_DIR/scripts/sync-prompts.py" --check
-python3 "$ROOT_DIR/tests/test_methodology.py"
+python3 "$ROOT_DIR/scripts/sync-guides.py" --check
+python3 "$ROOT_DIR/vendor/marinos/build-home.py" "$ROOT_DIR" --check
+python3 "$ROOT_DIR/tests/test_sync_guides.py"
 python3 "$ROOT_DIR/tests/validate_template.py"
 python3 "$ROOT_DIR/tests/test_security_meta.py"
 python3 "$ROOT_DIR/vendor/marinos/audit-buttons.py" "$ROOT_DIR" --fail
@@ -55,7 +56,7 @@ fi
 
 if [[ "$RUN_BROWSER" == 1 ]]; then
   python3 "$ROOT_DIR/tests/browser_smoke.py"
-  python3 "$ROOT_DIR/tests/browser_spec.py"
+  python3 "$ROOT_DIR/tests/browser_guides.py"
   python3 "$ROOT_DIR/tests/browser_security.py"
 else
   printf 'SKIP: Browser tests not requested; run with --browser to include them.\n'

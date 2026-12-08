@@ -10,20 +10,7 @@
   followed by a reviewed shell release, not an edit to vendor/marinos/.
 */
 
-.spec-interview h4 {
-  margin: 1rem 0 0.25rem;
-  font-size: 1rem;
-}
-
-.spec-terms dt {
-  font-weight: 700;
-}
-
-.spec-terms dd {
-  margin: 0 0 0.5rem;
-}
-
-.spec-prompt__text {
+.chat-prompt__text {
   margin: 0;
   padding: 1rem;
   border: 1px solid var(--app-border);

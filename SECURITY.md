@@ -12,9 +12,9 @@ See [`security.json`](security.json) for the machine-readable configuration, or 
 
 ## Policy delivery
 
-The app delivers its configured CSP and `strict-origin-when-cross-origin` referrer policy through static meta tags early in `index.html`. `security.json` is the configuration source; the shell's rendered Security summary is informational, not the enforcement mechanism.
+The app delivers its configured CSP and `strict-origin-when-cross-origin` referrer policy through static meta tags early in `index.html` and each guide page. `security.json` is the configuration source; the shell's rendered Security summary is informational, not the enforcement mechanism.
 
-After changing a policy, run `python3 scripts/sync-security-meta.py --write` and commit the generated HTML with the configuration. `bash scripts/check.sh` rejects an out-of-sync or misplaced block. The default CSP allows the catalog/Updates feed connections and embedded image icons without allowing external scripts or inline script/style blocks.
+After changing a policy, run `python3 scripts/sync-security-meta.py --write` and `python3 scripts/sync-guides.py --build`, then commit the generated HTML with the configuration. `bash scripts/check.sh` rejects an out-of-sync or misplaced block. The default CSP allows the catalog/Updates feed connections and embedded image icons without allowing external scripts or inline script/style blocks.
 
 This does not enable header-only controls or resolve the existing hosting exceptions. See [security setup](docs/development.md#security-setup) for exact allowances, limitations, tests, and review responsibilities.
 
