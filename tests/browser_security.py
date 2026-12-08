@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 from browser_smoke import ROOT, CATALOG, COMMITS, serve, ready, require
 
-API_URL = "https://api.github.com/repos/marincountygov/marin-spec/commits?per_page=15"
+API_URL = "https://api.github.com/repos/marincountygov/marin-chat/commits?per_page=15"
 CATALOG_URL = "https://marincountygov.github.io/marin-os/catalog.json"
 BLOCKED_URL = "https://blocked.example/security-probe"
 BLOCKED_CATALOG_URL = "https://marincountygov.github.io/not-the-catalog.json"

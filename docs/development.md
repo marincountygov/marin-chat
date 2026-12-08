@@ -47,4 +47,4 @@ Use the shell installer from a trusted `marin-app-shell` checkout, then set `pla
 
 ## Deployment
 
-GitHub Pages at `https://marincountygov.github.io/marin-spec/`. Keep `.nojekyll`.
+GitHub Pages at `https://marincountygov.github.io/marin-chat/`. Keep `.nojekyll`.
