@@ -1,7 +1,7 @@
 schema: 1
 
 project:
-  name: Marin Spec
+  name: Marin Chat
   repo: marin-spec
   type: app
   owner: County of Marin
@@ -15,7 +15,7 @@ deployment:
   target: github-pages
   url: https://marincountygov.github.io/marin-spec/
 
-# Marin Spec gives people prompts to paste into outside AI tools. It never
+# Marin Chat gives people prompts to paste into outside AI tools. It never
 # calls an AI model or sends project content anywhere.
 ai:
   used: false

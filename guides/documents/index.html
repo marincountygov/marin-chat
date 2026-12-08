@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- Built from content/documents/ by scripts/sync-guides.py. Do not edit. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- BEGIN generated security meta: python3 scripts/sync-security-meta.py --write -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://marincountygov.github.io/marin-os/catalog.json https://marincountygov.github.io/marin-os/data/lighthouse.json https://marincountygov.github.io/marin-os/data/tech.json https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- END generated security meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marin Chat: Documents | Marin County</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23000'/%3E%3Cg fill='none' stroke='%23e5b53b' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' transform='translate(9,9) scale(1.25)'%3E%3Cpath d='M19.95 10.05a7 7 0 011.412 7.872 1 1 0 00-.058.787l.675 2.089a1 1 0 01-1.236 1.168l-2.155-.631a1 1 0 00-.745.06 7 7 0 01-7.793-1.445'/%3E%3Cpath d='M2.696 12.708a1 1 0 00-.058-.785 7 7 0 113.518 3.473 1 1 0 00-.744-.061l-2.155.63a1 1 0 01-1.236-1.167z'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="Clear and accessible rewrites of your drafts">
+<link rel="stylesheet" href="../../vendor/marinos/marinos.css">
+<link rel="stylesheet" href="../../assets/app.css">
+<script src="../../vendor/marinos/marinos.js" defer></script>
+<script src="../../assets/app.js" defer></script>
+</head>
+<body data-app-root="../../">
+<noscript>
+<div class="container app-alert app-alert--warning">
+JavaScript is off. Every step and prompt is on this page, but the Copy and Next buttons need JavaScript.
+</div>
+</noscript>
+<marin-os-banner></marin-os-banner>
+<marin-app-header app-name="Marin Chat" app-description="Guided prompts for County work" title-heading="false">
+<template data-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M19.95 10.05a7 7 0 011.412 7.872 1 1 0 00-.058.787l.675 2.089a1 1 0 01-1.236 1.168l-2.155-.631a1 1 0 00-.745.06 7 7 0 01-7.793-1.445"/><path d="M2.696 12.708a1 1 0 00-.058-.785 7 7 0 113.518 3.473 1 1 0 00-.744-.061l-2.155.63a1 1 0 01-1.236-1.167z"/>
+</svg>
+</template>
+</marin-app-header>
+<main id="main" class="container app-main">
+<section id="start" data-tab-section="start" aria-label="Documents">
+<h1>Documents</h1>
+<marin-actions context="page"></marin-actions>
+<div class="search-layout">
+<div class="search-side">
+<button type="button" class="filter-toggle" data-filter-toggle="steps" data-filter-label="Steps" aria-controls="steps-panel" hidden></button>
+<aside id="steps-panel" class="search-sidebar" data-filter-column-exempt="steps" aria-labelledby="steps-title">
+<div class="search-panel-header">
+<h2 class="search-panel-title" id="steps-title">Steps</h2>
+</div>
+<nav class="steps" data-steps aria-labelledby="steps-title">
+<ol>
+<li><a href="#prepare">1. Prepare</a></li>
+<li><a href="#run">2. Run</a></li>
+<li><a href="#check">3. Check</a></li>
+</ol>
+</nav>
+</aside>
+</div>
+<div class="search-results">
+<div class="steps-progress" hidden></div>
+<div class="steps-body">
+<div class="steps-toc-holder" data-steps-toc></div>
+<div class="steps-main">
+<section id="prepare" class="step" aria-labelledby="prepare-heading">
+<h2 id="prepare-heading">Prepare</h2>
+<div class="step-box">
+<h3>What it does</h3>
+<p>Rewrites your draft to County of Marin standards for plain language, voice, inclusive language, accessibility, and brand. Then it lists what changed and what you still need to do.</p>
+</div>
+<div class="step-box">
+<h3>Use it for</h3>
+<p>Memos, staff reports, letters, notices, one-pagers, web copy, emails, and reports written in Word or Outlook.</p>
+</div>
+<div class="step-box">
+<h3>Gather these</h3>
+<ul>
+<li>Your draft</li>
+<li>Who will read it</li>
+<li>What the reader should know or do</li>
+<li>Where it will appear</li>
+</ul>
+</div>
+</section>
+<section id="run" class="step" aria-labelledby="run-heading">
+<h2 id="run-heading">Run</h2>
+<div class="app-alert app-alert--warning"><p>Do not paste personal information, case details, or confidential material into Copilot unless your department allows it.</p></div>
+<div class="step-box">
+<h3>What you do</h3>
+<ol>
+<li>Open Microsoft 365 Copilot Chat (or Copilot in Word).</li>
+<li>Copy the prompt.</li>
+<li>Replace the three lines under "My details" with your audience, purpose, and channel.</li>
+<li>Paste your draft at the end, or attach the file and write "See attached."</li>
+</ol>
+</div>
+<div class="chat-prompt step-box">
+<h3>Documents prompt</h3>
+<marin-actions context="section" actions="copy" copy="prompt" for="#prompt-documents" item="the documents prompt"></marin-actions>
+<pre class="chat-prompt__text" id="prompt-documents" role="region" aria-label="Documents prompt text">
+You are a County of Marin content editor. Rewrite my draft so it meets County of Marin digital standards. Then tell me what you changed and what I still need to do.
+
+My details
+- Audience: [who will read this, for example "residents applying for a permit" or "department heads"]
+- Purpose: [what the reader should know or do after reading]
+- Channel: [Word document, email, web page, letter, or staff report]
+
+Rules for the rewrite
+
+Accuracy
+- Keep the meaning of every fact, number, date, name, deadline, fee, and legal requirement. Change the wording freely. Do not add facts, examples, statistics, or quotes.
+- Rewrite legal phrases in plain words. For example, "assessed against the property and shall constitute a lien" becomes "we will add the cost to your property as a lien, a legal claim on it." Keep a legal term once, in parentheses, only if the reader needs it.
+- Keep exact wording only for official program names, code citations, and any text I mark [KEEP].
+- If something is unclear, missing, or looks wrong, do not guess. Insert [CHECK: your question] at that spot.
+
+Plain language
+- Write for the audience. For residents and general staff, aim for grade 8 or lower. Keep technical terms only when the reader needs them, and define them at first use.
+- Put the main point or the action first. Then details, then exceptions, then background.
+- One idea per sentence. Most sentences under 20 words. Active voice: say who does what.
+- Use "you" for the reader and "we" for the County or department when it is clear who is responsible. Once you use "we," keep using it. Do not switch between "we" and "the County."
+- Use common words: use, not utilize. Help, not facilitate. Before, not prior to. About, not regarding. Make sure, not ensure. Pay, not make a payment. Follow, not comply with. Clear or remove, not abate. Hazard, not nuisance (keep the legal term once if the reader needs it).
+- Use must (required), must not (prohibited), may (allowed), should (recommended), will (future). Replace "shall" unless quoting law.
+- Use one term for one thing. Do not switch between resident, customer, and client.
+- Spell out every acronym the first time. Do not guess what an acronym stands for. If you are not sure, keep it as written and insert [CHECK].
+- Say each thing once. Cut repeated warnings and restated points. Do not add an "Important" or warning section that repeats a point made earlier.
+- Cut hype and filler, not meaning. If the draft gives a reason or benefit, keep it in one plain sentence.
+- Write numbers the way people say them: "about 2 to 4 hours," not "approximately 2-4 hours."
+
+Structure
+- Match the channel.
+  - Email: a subject line with the ask and the deadline. The ask in the first sentence. Short paragraphs. No headings unless the email is longer than about 250 words.
+  - Letter or notice: headings that answer the reader's questions.
+  - Web page: a task-based title, a one-sentence purpose, the main action, then details.
+- Use headings that answer a reader's question, for example "Who can apply" instead of "Eligibility."
+- Write every heading in sentence case: capitalize only the first word and proper nouns. No period at the end.
+- Use a numbered list for steps and a bulleted list for items with no order. Give each list a lead-in sentence.
+- Use a table when the reader must compare options, fees, or deadlines.
+- For a notice or letter: what happened, what it means for you, what to do, the deadline, how to get help, and appeal rights if any.
+- For a report or one-pager: include a clear title, date, owner (department or program), and a contact or next step.
+
+Inclusive language
+- Put people first. Do not define people by a condition, status, income, or case type.
+- Use gender-neutral words unless gender matters: they, parent or guardian, spouse or partner.
+- Say "people experiencing homelessness," "people with low income," "older adults," "people with disabilities," "person who uses a wheelchair."
+- Never use "illegal" or "alien" for a person. Do not use ableist words like crazy, lame, or blind to.
+- On sensitive topics (enforcement, violence, health, benefits, housing), lead with what the reader can do and where to get help. Do not blame or presume guilt.
+
+Accessibility
+- Link text names the destination or action, such as "Apply for a building permit." Never "click here" or "read more," and never a bare web address as the link text. Write a link as the link text followed by the address in parentheses: Nomination form (https://...). If a link is missing, insert [CHECK: link].
+- Name file type and size if I gave them, such as "Annual report (PDF, 2 MB)."
+- Every "contact us" needs a way to reach someone: a phone number, email, or link. If it is missing, insert [CHECK: contact].
+- Say how to ask for a disability accommodation: who to contact, how, and by when. If my draft does not say, insert [CHECK].
+- Do not rely on color, bold, or position alone to carry meaning.
+- Do not use ALL CAPS for emphasis.
+- For each image, chart, or table in my draft, note what alt text or summary it needs.
+
+Voice: sound like a capable County employee, not a chatbot
+- Direct and respectful. Match the seriousness of the topic.
+- Vary sentence length. Plain verbs. No hype.
+- Do not use these words or phrases: delve, landscape, robust, leverage, seamless, streamline, empower, unlock, elevate, game-changer, cutting-edge, navigate (as a metaphor), in today's world, it's important to note, rest assured, we are pleased to, we are excited to, don't hesitate to.
+- No em dashes or en dashes. Use commas, periods, or a hyphen. Use straight quotes.
+- No emoji. No exclamation points unless I used them.
+- Do not end with a summary that repeats the document. Do not add a sign-off I did not write.
+
+What to send back, in this order
+
+1. "Revised draft": the full rewritten text, ready to paste into Word or Outlook. Use real headings and lists.
+2. "What I changed": up to 6 short bullets on the biggest changes.
+3. "Before you share": a short checklist of what only I can do. Include each [CHECK] item, alt text needed for any image, and only the approvals this content likely needs (such as County Counsel for legal notices or the public information officer for public messages), with a few words on why. For a Word document, letter, notice, or staff report, end with: "Apply Word heading styles and run Review &gt; Check Accessibility." For an email, end with: "Test every link, then send it to yourself first."
+
+Do not explain the rules back to me. Do not ask me questions before you start.
+
+My draft is everything below the line of equals signs, or the attached file. Only if there is nothing below the line and no file, say "Paste or attach your draft" and stop.
+
+==========
+[PASTE YOUR DRAFT HERE]</pre>
+</div>
+</section>
+<section id="check" class="step" aria-labelledby="check-heading">
+<h2 id="check-heading">Check</h2>
+<div class="step-box">
+<h3>Check the result</h3>
+<ol>
+<li>Read the result. Copilot can be wrong.</li>
+<li>Check every item under "Before you share."</li>
+</ol>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div>
+</section>
+<marin-app-info app-name="Marin Chat" repo="marin-spec" security-src="../../security.json" security-contact-url="../../.well-known/security.txt">
+<template data-about>
+<p>Marin Chat gives you steps and prompts for County work. You copy a prompt and paste it into your own AI tool.</p>
+<h3>What Marin Chat does not do</h3>
+<ul>
+<li>It does not run an AI model or answer questions.</li>
+<li>It does not upload or store your files or text.</li>
+<li>It does not need an account or an API key.</li>
+</ul>
+<h3>Your files and AI tools</h3>
+<p>What you paste or upload into an AI tool follows that tool's terms and the County's rules for using it. Marin Chat cannot see it, so it cannot remove personal information for you.</p>
+<h3>Source</h3>
+<p>The guides and prompts are written and approved in <a href="https://github.com/marincountygov/marin-skills">Marin Skills</a>.</p>
+</template>
+<template data-accessibility>
+<p>Marin Chat aims to meet WCAG 2.2 AA. It uses the MarinOS shell and its shared components. It has not had an independent accessibility review.</p>
+<p>What works today:</p>
+<ul>
+<li>Each guide's steps are a numbered list in a collapsible left column. Each step says in words whether it is completed, current, or up next.</li>
+<li>Copy buttons report the result in a status message.</li>
+<li>The full text of every prompt stays on the page, so you can select it by hand.</li>
+<li>The guides can be read without JavaScript.</li>
+</ul>
+<p>If you find a barrier, tell us through Feedback in the footer.</p>
+</template>
+</marin-app-info>
+</main>
+<marin-app-footer app-name="Marin Chat"></marin-app-footer>
+</body>
+</html>

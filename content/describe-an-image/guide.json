@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "describe-an-image",
+  "title": "Describe an image",
+  "description": "Alt text and captions for images and charts",
+  "category": "Writing and design",
+  "icon": {
+    "lucide": "eye",
+    "markup": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>"
+  },
+  "owner": "County of Marin",
+  "status": "approved",
+  "version": "0.2",
+  "testedWith": "Microsoft 365 Copilot",
+  "testedOn": "2026-12-04",
+  "approvedBy": "Owner",
+  "approvedOn": "2026-12-07",
+  "reviewBy": "2027-06-04",
+  "dataWarning": "Do not paste personal information, case details, or confidential material into Copilot unless your department allows it.",
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "Prepare",
+      "body": "steps/prepare.md"
+    },
+    {
+      "id": "run",
+      "title": "Run",
+      "body": "steps/run.md",
+      "prompts": [
+        {
+          "file": "prompts/describe-an-image.md",
+          "title": "Describe an image prompt"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Check",
+      "body": "steps/check.md"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "spec",
+  "title": "Project spec",
+  "description": "Build-ready specs from your project research",
+  "category": "Projects",
+  "icon": {
+    "lucide": "route",
+    "markup": "<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>"
+  },
+  "owner": "County of Marin",
+  "status": "approved",
+  "version": "0.1",
+  "testedWith": "ChatGPT",
+  "testedOn": "2026-12-07",
+  "approvedBy": "Owner",
+  "approvedOn": "2026-12-07",
+  "reviewBy": "2027-06-07",
+  "dataWarning": "Take out personal information the project does not need before you upload files. You are responsible for what you upload.",
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "Prepare",
+      "body": "steps/prepare.md"
+    },
+    {
+      "id": "analyze",
+      "title": "Analyze",
+      "body": "steps/analyze.md",
+      "prompts": [
+        {
+          "file": "prompts/01-analyze.md",
+          "title": "Analysis prompt",
+          "note": "Paste this after you upload your files."
+        }
+      ]
+    },
+    {
+      "id": "resolve",
+      "title": "Resolve",
+      "body": "steps/resolve.md",
+      "prompts": [
+        {
+          "file": "prompts/02-find-gaps.md",
+          "title": "Gap prompt",
+          "note": "Paste this in the same conversation as the analysis."
+        }
+      ]
+    },
+    {
+      "id": "spec",
+      "title": "Spec",
+      "body": "steps/spec.md",
+      "prompts": [
+        {
+          "file": "prompts/03-create-spec.md",
+          "title": "Spec prompt",
+          "note": "Creates SPEC.md and PROJECT-BRIEF.md."
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "title": "Review",
+      "body": "steps/review.md",
+      "prompts": [
+        {
+          "file": "prompts/04-review-spec.md",
+          "title": "Review prompt",
+          "note": "Checks the spec for gaps and unsupported assumptions."
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build",
+      "body": "steps/build.md",
+      "prompts": [
+        {
+          "file": "prompts/05-build.md",
+          "title": "Build prompt",
+          "note": "Works with any coding agent. Attach SPEC.md first."
+        }
+      ]
+    }
+  ]
+}

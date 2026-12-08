@@ -1,0 +1,94 @@
+name: Skills sync
+
+# Every hour, looks for changes to the approved guides in marin-skills. (GitHub starts scheduled runs late and skips
+# many of them.) When a guide has changed, been approved or lost approval, it updates the copies, rebuilds the pages,
+# runs the checks, and pushes a branch called skills-sync with the result. It never merges anything. Open the compare
+# link in the run summary to review the change and start a pull request. For an urgent removal, run it by hand.
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: skills-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: app
+      - uses: actions/checkout@v7
+        with:
+          repository: marincountygov/marin-skills
+          ref: main
+          path: marin-skills
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Update from marin-skills
+        id: sync
+        working-directory: app
+        run: |
+          python3 scripts/sync-guides.py --write --from ../marin-skills
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            bash scripts/check.sh
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Push the skills-sync branch
+        id: push
+        if: steps.sync.outputs.changed == 'true'
+        working-directory: app
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c skills-sync
+          git add -A
+          git commit -m "Update the guides" -m "The approved guides have changed. This updates the copies kept here and rebuilds the pages."
+          # This runs every hour. If the skills-sync branch on GitHub already holds exactly this result, leave it
+          # alone, so an open pull request is not rewritten, and its checks rerun, every hour.
+          if git fetch --quiet --depth=1 origin skills-sync 2>/dev/null && [ "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          else
+            git push --force origin skills-sync
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Summary
+        if: always()
+        env:
+          CHANGED: ${{ steps.sync.outputs.changed }}
+          PUSHED: ${{ steps.push.outputs.pushed }}
+          OUTCOME: ${{ steps.sync.outcome }}
+          COMPARE: https://github.com/${{ github.repository }}/compare/skills-sync?expand=1
+        run: |
+          {
+            if [ "$OUTCOME" != "success" ]; then
+              echo "### Skills sync failed"
+              echo "The update or its checks failed, so nothing was pushed. Open the log above for the reason."
+            elif [ "$CHANGED" = "true" ] && [ "$PUSHED" = "false" ]; then
+              echo "### Skills sync: the skills-sync branch is already up to date"
+              echo "If you have not yet, review it and open a pull request: $COMPARE"
+            elif [ "$CHANGED" = "true" ]; then
+              echo "### Skills sync found changes"
+              echo "The branch **skills-sync** was pushed. Review it and open a pull request: $COMPARE"
+            else
+              echo "### Skills sync found nothing new"
+              echo "The guides here match marin-skills."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
