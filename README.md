@@ -5,7 +5,7 @@ Marin Chat gives staff guided prompts for County work. Pick a guide, follow its 
 - **Owner:** County of Marin
 - **Audience:** Staff
 - **Status:** Alpha
-- **Repo:** marincountygov/marin-spec (to be renamed `marin-chat`)
+- **Repo:** marincountygov/marin-chat
 
 ## Guides
 

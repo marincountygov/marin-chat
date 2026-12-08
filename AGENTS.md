@@ -6,8 +6,6 @@ Marin Chat is a static MarinOS app built from `marin-app-template`. It vendors a
 
 It shows guides, and is not an AI application. It calls no AI service, uploads and stores nothing, needs no account, and has no database. `marin.yml` declares `ai: used: false` and `services: none`. Keep it that way unless the owner changes the scope.
 
-The repository is still named `marin-spec`. Its name, address and the references to it change together, in one step.
-
 ## Source of truth
 
 - `marin-skills` owns the words: `<skill>/guides/<id>/guide.json` with its steps and prompts. This app owns the screens.

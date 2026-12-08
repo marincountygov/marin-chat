@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_NAME = "Marin Chat"
-APP_ID = "marin-spec"  # the repository's name, until the repository is renamed
+APP_ID = "marin-chat"  # the repository's name
 APP_DESCRIPTION = "Guided prompts for County work"
 LOCK = "marin-skills.lock"
 
