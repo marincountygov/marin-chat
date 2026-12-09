@@ -27,7 +27,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 APP_NAME = "Marin Chat"
 APP_ID = "marin-chat"  # the repository's name
-APP_DESCRIPTION = "Guided prompts for County work"
+# The app description is written once, in marin.yml (read by the shell's audit-descriptions.py).
+_spec = importlib.util.spec_from_file_location("audit_descriptions", ROOT / "vendor/marinos/audit-descriptions.py")
+_audit = importlib.util.module_from_spec(_spec)
+sys.dont_write_bytecode = True
+_spec.loader.exec_module(_audit)
+APP_DESCRIPTION = html.escape(_audit.app_description(ROOT) or "")
 LOCK = "marin-skills.lock"
 
 NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
