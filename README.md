@@ -1,5 +1,7 @@
 # Marin Chat
 
+Use guided prompts for County work
+
 Marin Chat gives staff guided prompts for County work. Pick a guide, follow its steps, and copy each prompt into your own AI tool. The app does not call an AI service, and it never receives your files.
 
 - **Owner:** County of Marin
