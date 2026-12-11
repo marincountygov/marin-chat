@@ -26,6 +26,16 @@ It shows guides, and is not an AI application. It calls no AI service, uploads a
 - The app stores nothing in the browser. The shell keeps its own catalog cache; that is not the app's.
 - Use sentence case and plain language. No "view" in button or link text. No unprompted nested lists.
 
+## Outside code
+
+Do not add a library, package, font, GitHub Action, container, outside script or copied code on your own. This goes for people and tools, tests included.
+
+1. Try without it: the browser, Node or Python, the App Shell, Marin UI, or something already on `marin-digital-standards/security/approved-dependencies.json`.
+2. If that does not work, stop. Fill in the request form in `marin-digital-standards/security/dependencies.md` and give it to the platform owner.
+3. Add it only after the list has it, at the exact version listed.
+
+`.github/workflows/shared-checks.yml` checks every pull request against the list. Never change that file, or hide a file from the check, to make it pass.
+
 ## Before finishing
 
 Run `bash scripts/check.sh`, and `bash scripts/check.sh --browser` when Playwright and Chromium are available. State anything you did not run. After editing `security.json`, run `python3 scripts/sync-security-meta.py --write` and then `python3 scripts/sync-guides.py --build`. Do not commit, push, or register the app in `marin-os` unless asked.
