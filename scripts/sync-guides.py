@@ -25,6 +25,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# The MarinOS sites and their addresses: the catalog copy the shell ships.
+SITES = json.loads((ROOT / "vendor/marinos/sites.json").read_text(encoding="utf-8"))
 APP_NAME = "Marin Chat"
 APP_ID = "marin-chat"  # the repository's name
 # The app description is written once, in marin.yml (read by the shell's audit-descriptions.py).
@@ -146,7 +148,14 @@ def inline(text: str, guides: dict[str, str]) -> str:
     def keep(match: re.Match[str]) -> str:
         label, href = match.groups()
         require(href.startswith("https://"), f"Only https links are allowed: {href}")
-        links.append(f'<a href="{html.escape(href)}">{inline(label, {})}</a>')
+        site = next((s for s in SITES if href.startswith(s["url"])), None)
+        if site:
+            # A MarinOS site: the shell points the link at its catalog address (App Shell 3.15.0). Guide pages are
+            # guides/<id>/index.html, so the relative fallback climbs out of this app's folder.
+            rest = href[len(site["url"]):]
+            links.append(f'<a href="../../../{site["id"]}/{html.escape(rest)}" data-marin-site="{site["id"]}">{inline(label, {})}</a>')
+        else:
+            links.append(f'<a href="{html.escape(href)}">{inline(label, {})}</a>')
         return f"\x00{len(links) - 1}\x00"
 
     text = html.escape(LINK.sub(keep, text), quote=False)
