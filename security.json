@@ -34,7 +34,7 @@
       "form-action": ["'self'"]
     }
   },
-  "authentication": { "required": false },
+  "authentication": { "required": false, "notes": "No login. The App Shell's worker (sw.js, from pwa: in marin.yml) saves nothing on the device; the app can be added to a home screen but always needs a connection." },
   "authorization": { "required": false, "serverSideEnforced": false },
   "data": {
     "collectsUserData": false,
