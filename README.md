@@ -38,6 +38,10 @@ See [docs/development.md](docs/development.md).
 
 The target is WCAG 2.2 AA, using the MarinOS shell and its shared components. The app has had automated checks only, not an independent review. Prompts stay on the page as plain text, and every page can be read without JavaScript.
 
+## Home screen
+
+The app can be added to a phone's, tablet's or computer's home screen, where it opens in its own window. It always needs a connection, because its answers are live. It comes from the shared App Shell (`pwa:` in `marin.yml`).
+
 ## Security and privacy
 
 Marin Chat:
